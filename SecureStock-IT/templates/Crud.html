@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CRUD de it</title>
+  <title>CRUD de IT</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -245,53 +245,51 @@
         </span>
       </div>
 
-      <!-- Python Flask / FastAPI Form -->
       <form method="POST">
         <div class="form-grid">
           <div class="form-group">
             <label for="IDprod">ID</label>
-            <input type="number" id="IDprod" name="IDprod" placeholder="101" value="" required />
+            <input type="number" id="IDprod" name="IDprod" placeholder="101" value="{{ selected.IDprod if selected else '' }}" required />
           </div>
 
           <div class="form-group">
             <label for="nombreProd">Nombre del producto</label>
-            <input type="text" id="nombreProd" name="nombreProd" maxlength="30" placeholder="e.g. Router Wi-Fi 6" value="" />
+            <input type="text" id="nombreProd" name="nombreProd" maxlength="30" placeholder="e.g. Router Wi-Fi 6" value="{{ selected.nombreProd if selected else '' }}" required />
           </div>
 
           <div class="form-group">
             <label for="costoprod">Costo</label>
-            <input type="number" step="0.01" id="costoprod" name="costoprod" placeholder="0.00" value="{{ selected.costoprod if selected else '' }}" />
+            <input type="number" step="0.01" min="0" id="costoprod" name="costoprod" placeholder="0.00" value="{{ selected.costoprod if selected else '' }}" required />
           </div>
 
           <div class="form-group">
             <label for="existencias">existencias</label>
-            <input type="number" id="existencias" name="existencias" placeholder="0" value="{{ selected.existencias if selected else '' }}" />
+            <input type="number" min="0" id="existencias" name="existencias" placeholder="0" value="{{ selected.existencias if selected else '' }}" required />
           </div>
 
           <div class="form-group">
-            <label for="descripcion">descripcion </label>
+            <label for="descripcion">descripcion</label>
             <input type="text" id="descripcion" name="descripcion" maxlength="50" placeholder="Short description..." value="{{ selected.descripcion if selected else '' }}" />
           </div>
         </div>
 
-        <!-- ALL CRUD ACTION BUTTONS IN ONE BAR -->
         <div class="crud-actions-bar">
           <button type="submit" formaction="/create" class="btn-create">Crear</button>
           <button type="submit" formaction="/update" class="btn-update">Modificar</button>
-          <button type="submit" formaction="/delete" class="btn-delete">Eliminar por ID</button>
-          <a href="/" class="btn btn-clear">Eliminar</a>
+          <button type="submit" formaction="/delete" formnovalidate class="btn-delete">Eliminar por ID</button>
+          <a href="/" class="btn btn-clear">Limpiar</a>
         </div>
       </form>
     </section>
 
-    <!-- BOTTOM PANEL: READ & QUICK ROW ACTIONS -->
+    <!-- BOTTOM PANEL: READ -->
     <section class="card">
       <div class="card-title">
         <span>Productos registrados</span>
       </div>
 
       <form action="/" method="GET" class="toolbar">
-        <input type="text" name="q" placeholder="Search by ID or nombreProd..." value="" />
+        <input type="text" name="q" placeholder="Buscar por ID o nombreProd..." value="{{ q or '' }}" />
         <button type="submit" class="btn-create">Buscar</button>
       </form>
 
@@ -304,60 +302,22 @@
               <th>costoprod</th>
               <th>existencias</th>
               <th>descripcion</th>
-              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            <!--
-              Jinja2 Loop for Python:
-              {% for p in products %}
-              <tr>
-                <td><strong>{{ p.IDprod }}</strong></td>
-                <td>{{ p.nombreProd }}</td>
-                <td>${{ "%.2f"|format(p.costoprod) }}</td>
-                <td>{{ p.existencias }}</td>
-                <td class="desc-col">{{ p.descripcion }}</td>
-                <td>
-                  <div class="row-actions">
-                    <a href="/?edit={{ p.IDprod }}" class="btn btn-sm btn-edit-row">Load to Edit</a>
-                    <a href="/delete/{{ p.IDprod }}" class="btn btn-sm btn-delete-row">Delete</a>
-                  </div>
-                </td>
-              </tr>
-              {% else %}
-              <tr>
-                <td colspan="6" class="empty">No products registered.</td>
-              </tr>
-              {% endfor %}
-            -->
-
-            <!-- Static Preview Rows (Remove when connecting Jinja2) -->
+            {% for p in products %}
             <tr>
-              <td><strong>101</strong></td>
-              <td>Switch Cisco 8-Port</td>
-              <td>$85.50</td>
-              <td>14</td>
-              <td class="desc-col">Gigabit unmanaged desktop switch</td>
-              <td>
-                <div class="row-actions">
-                  <a href="/?edit=101" class="btn btn-sm btn-edit-row">Load to Edit</a>
-                  <a href="/delete/101" class="btn btn-sm btn-delete-row">Delete</a>
-                </div>
-              </td>
+              <td><strong>{{ p.IDprod }}</strong></td>
+              <td>{{ p.nombreProd }}</td>
+              <td>${{ "%.2f"|format(p.costoprod) }}</td>
+              <td>{{ p.existencias }}</td>
+              <td class="desc-col">{{ p.descripcion or '' }}</td>
             </tr>
+            {% else %}
             <tr>
-              <td><strong>102</strong></td>
-              <td>Crimping Tool RJ45</td>
-              <td>$22.00</td>
-              <td>8</td>
-              <td class="desc-col">Ratchet modular crimper for Cat5e/Cat6</td>
-              <td>
-                <div class="row-actions">
-                  <a href="/?edit=102" class="btn btn-sm btn-edit-row">Load to Edit</a>
-                  <a href="/delete/102" class="btn btn-sm btn-delete-row">Delete</a>
-                </div>
-              </td>
+              <td colspan="5" class="empty">No products registered.</td>
             </tr>
+            {% endfor %}
           </tbody>
         </table>
       </div>

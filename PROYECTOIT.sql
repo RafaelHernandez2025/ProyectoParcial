@@ -68,12 +68,6 @@ CREATE TABLE productos (
     costoprod DECIMAL(10,2) NOT NULL CHECK (costoprod >= 0),
     existencias INT NOT NULL CHECK (existencias >= 0),
     descripcion VARCHAR(50) NULL,
-    IDCategoria INT NULL,
-    IDMarca INT NULL,
-    SKU VARCHAR(30) NULL,
-    ImagenURL VARCHAR(255) NULL,
-    CONSTRAINT FK_productos_categoria FOREIGN KEY (IDCategoria) REFERENCES categorias(IDCategoria),
-    CONSTRAINT FK_productos_marca FOREIGN KEY (IDMarca) REFERENCES marcas(IDMarca)
 )
 
 --Alguien puede hacer las foreign key para referenciar los clientes, sucursal,empleado, producto
