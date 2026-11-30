@@ -2,19 +2,87 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8"><title>Mesa de Trabajo - SecureStock IT</title>
+    <!-- nuevo: Se cargan fuentes Plus Jakarta Sans y JetBrains Mono para unificar la tipografía del sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- nuevo: Estilos en <style> para aplicar base hueso/blanco puro y detalles en verde estilo Razer. -->
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.diagnostic-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .diagnostic-title {
+            color: var(--text-ink);
+            border-left: 4px solid var(--razer-green);
+            padding-left: 0.75rem;
+        }
+
+        .diagnostic-back-btn {
+            background-color: var(--surface-white);
+            border-color: var(--border-subtle);
+            color: var(--razer-green-dark);
+            font-weight: 600;
+        }
+
+        .diagnostic-back-btn:hover {
+            border-color: var(--razer-green);
+            background-color: var(--razer-green-soft);
+        }
+
+        .diagnostic-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 18px 40px -20px rgba(17, 22, 18, 0.15), 0 0 0 1px rgba(68, 214, 44, 0.08);
+        }
+
+        .diagnostic-copy {
+            color: var(--text-muted);
+        }
+
+        .diagnostic-status-box {
+            background-color: var(--surface-soft);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .diagnostic-status-active {
+            color: var(--razer-green-dark);
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-100 p-8 font-sans">
+<!-- nuevo: Fondo hueso y tinta oscura con tipografía base. -->
+<body class="diagnostic-body p-8 font-sans">
     <div class="max-w-3xl mx-auto">
         <div class="flex justify-between items-center mb-8">
-            <h1 class="text-2xl font-bold text-cyan-400">Mesa de Trabajo y Diagnóstico</h1>
-            <a href="/" class="px-4 py-2 bg-slate-800 text-cyan-300 rounded-xl text-xs border border-slate-700">&larr; Volver al Inicio</a>
+            <!-- nuevo: Título en tinta oscura con acento verde Razer. -->
+            <h1 class="diagnostic-title text-2xl font-bold">Mesa de Trabajo y Diagnóstico</h1>
+            <!-- nuevo: Botón de retorno en superficie clara con borde sutil y texto en verde Razer oscuro. -->
+            <a href="/" class="diagnostic-back-btn px-4 py-2 rounded-xl text-xs border transition">&larr; Volver al Inicio</a>
         </div>
-        <div class="bg-slate-950 border border-slate-800 p-8 rounded-2xl">
-            <h3 class="text-lg font-bold text-white mb-3">Protocolos de Seguridad Activos en el Taller</h3>
-            <p class="text-sm text-slate-300 mb-4">Para proteger la privacidad de los clientes, todas las pruebas de rendimiento y diagnóstico se realizan bajo entornos aislados por arranque USB Linux Live Tails, manteniendo el disco principal en modo de solo lectura[cite: 4].</p>
-            <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-xs text-slate-400">
-                Estado de estaciones de prueba: <strong class="text-emerald-400">Aisladas y Seguras</strong>
+        <!-- nuevo: Tarjeta principal en blanco puro con borde sutil. -->
+        <div class="diagnostic-card p-8 rounded-2xl">
+            <h3 class="text-lg font-bold text-[#111612] mb-3">Protocolos de Seguridad Activos en el Taller</h3>
+            <!-- nuevo: Párrafo en tono neutro legible sobre superficie blanca. -->
+            <p class="diagnostic-copy text-sm mb-4">Para proteger la privacidad de los clientes, todas las pruebas de rendimiento y diagnóstico se realizan bajo entornos aislados por arranque USB Linux Live Tails, manteniendo el disco principal en modo de solo lectura.</p>
+            <!-- nuevo: Caja de estado sobre superficie hueso suave con texto activo en verde Razer oscuro. -->
+            <div class="diagnostic-status-box p-4 rounded-xl text-xs">
+                Estado de estaciones de prueba: <strong class="diagnostic-status-active">Aisladas y Seguras</strong>
             </div>
         </div>
     </div>

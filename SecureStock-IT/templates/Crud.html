@@ -4,26 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CRUD de IT</title>
+  <!-- nuevo: Se cargan fuentes Plus Jakarta Sans y JetBrains Mono para unificar la tipografía del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f9;
+      /* nuevo: Se actualiza la paleta a base hueso/blanco puro con acentos verde estilo Razer. */
+      --bg: #f5f6f3;
       --surface: #ffffff;
-      --border: #dce1e7;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --surface-soft: #fafaf8;
+      --border: #e2e6df;
+      --text: #111612;
+      --muted: #5a635c;
+      --primary: #44d62c;
+      --primary-hover: #38c221;
+      --primary-ink: #0b120a;
+      --primary-dark: #258a16;
+      --primary-soft: rgba(68, 214, 44, 0.14);
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
       --radius: 8px;
     }
 
+    /* nuevo: Se corrige el selector universal a * manteniendo la regla original. */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      /* nuevo: Tipografía principal Plus Jakarta Sans en toda la vista. */
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     body {
@@ -49,6 +60,9 @@
     h1 {
       font-size: 1.4rem;
       font-weight: 700;
+      /* nuevo: Detalle sutil con línea o acento verde Razer bajo el título principal. */
+      border-left: 4px solid var(--primary);
+      padding-left: 0.65rem;
     }
 
     .card {
@@ -56,7 +70,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.25rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      /* nuevo: Sombra suave alineada al estilo claro con toque verde Razer. */
+      box-shadow: 0 10px 25px -15px rgba(17, 22, 18, 0.12);
     }
 
     .card-title {
@@ -109,10 +124,16 @@
       border-radius: 6px;
       font-size: 0.9rem;
       outline: none;
+      /* nuevo: Fondo hueso suave en inputs para contraste limpio sobre blanco. */
+      background: var(--surface-soft);
+      color: var(--text);
     }
 
     input:focus {
       border-color: var(--primary);
+      /* nuevo: Anillo suave en verde Razer al enfocar el campo. */
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--surface);
     }
 
     .crud-actions-bar {
@@ -144,7 +165,8 @@
 
     .btn-create {
       background: var(--primary);
-      color: #fff;
+      /* nuevo: Texto oscuro de alto contraste sobre el botón verde Razer. */
+      color: var(--primary-ink);
     }
 
     .btn-update {
@@ -158,8 +180,10 @@
     }
 
     .btn-clear {
-      background: #e2e8f0;
+      /* nuevo: Botón limpiar sobre superficie hueso con borde sutil. */
+      background: var(--surface-soft);
       color: var(--text);
+      border: 1px solid var(--border);
       margin-left: auto;
     }
 
@@ -206,11 +230,19 @@
     }
 
     th {
-      background: #f8fafc;
+      /* nuevo: Cabecera en tono hueso suave con fuente monoespaciada. */
+      background: var(--surface-soft);
       color: var(--muted);
       font-weight: 700;
       font-size: 0.78rem;
       text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* nuevo: IDs y costos en fuente monoespaciada para lectura técnica limpia. */
+    tbody tr td:first-child,
+    tbody tr td:nth-child(3) {
+      font-family: 'JetBrains Mono', monospace;
     }
 
     td.desc-col {
@@ -274,10 +306,10 @@
         </div>
 
         <div class="crud-actions-bar">
-          <button type="submit" formaction="/create" class="btn-create">Crear</button>
-          <button type="submit" formaction="/update" class="btn-update">Modificar</button>
-          <button type="submit" formaction="/delete" formnovalidate class="btn-delete">Eliminar por ID</button>
-          <a href="/" class="btn btn-clear">Limpiar</a>
+          <button type="submit" formaction="/crud/create" class="btn-create">Crear</button>
+          <button type="submit" formaction="/crud/update" class="btn-update">Modificar</button>
+          <button type="submit" formaction="/crud/delete" formnovalidate class="btn-delete">Eliminar por ID</button>
+          <a href="/crud" class="btn btn-clear">Limpiar</a>
         </div>
       </form>
     </section>
@@ -288,7 +320,7 @@
         <span>Productos registrados</span>
       </div>
 
-      <form action="/" method="GET" class="toolbar">
+      <form action="/crud" method="GET" class="toolbar">
         <input type="text" name="q" placeholder="Buscar por ID o nombreProd..." value="{{ q or '' }}" />
         <button type="submit" class="btn-create">Buscar</button>
       </form>

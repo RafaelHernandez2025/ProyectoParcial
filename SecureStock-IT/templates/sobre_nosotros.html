@@ -4,49 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SecureStock IT - Sobre Nosotros</title>
+    <!-- nuevo: Se cargan fuentes Plus Jakarta Sans y JetBrains Mono para unificar la tipografía del sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- nuevo: Estilos en <style> para aplicar base hueso/blanco puro y detalles en verde estilo Razer. -->
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.about-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .about-header {
+            background-color: var(--surface-white);
+            border-color: var(--border-subtle);
+        }
+
+        .about-brand {
+            color: var(--text-ink);
+        }
+
+        .about-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .about-pill {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.5);
+        }
+
+        .about-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 28px -18px rgba(17, 22, 18, 0.14);
+        }
+
+        .about-card:hover {
+            border-color: rgba(68, 214, 44, 0.65);
+        }
+
+        .about-section-title {
+            color: var(--text-ink);
+            border-left: 4px solid var(--razer-green);
+            padding-left: 0.75rem;
+        }
+
+        .about-accent-text {
+            color: var(--razer-green-dark);
+        }
+
+        .about-copy {
+            color: var(--text-muted);
+        }
+
+        .about-back-link {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .about-back-link:hover {
+            color: var(--razer-green-dark);
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased">
+<!-- nuevo: Fondo hueso y tinta oscura con tipografía base. -->
+<body class="about-body font-sans antialiased">
     <!-- Navbar -->
-    <header class="border-b border-slate-800 bg-slate-950 px-6 h-20 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold text-cyan-400">SecureStock <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800">IT</span></a>
-        <a href="/" class="text-xs text-slate-300 hover:text-cyan-400">&larr; Volver al Inicio</a>
+    <!-- nuevo: Cabecera clara con borde sutil. -->
+    <header class="about-header border-b px-6 h-20 flex items-center justify-between">
+        <!-- nuevo: Marca en tinta oscura con badge IT en verde Razer. -->
+        <a href="/" class="about-brand text-xl font-bold">SecureStock <span class="about-badge text-xs px-2 py-0.5 rounded border">IT</span></a>
+        <!-- nuevo: Enlace de regreso con hover en verde Razer oscuro. -->
+        <a href="/" class="about-back-link text-xs transition">&larr; Volver al Inicio</a>
     </header>
 
     <main class="max-w-5xl mx-auto px-6 py-16">
         <div class="text-center mb-16">
-            <span class="text-xs font-mono uppercase bg-cyan-950 text-cyan-400 border border-cyan-800 px-3 py-1 rounded-full">Equipo de Desarrollo UGB</span>
-            <h1 class="text-4xl font-extrabold text-white mt-4">Sobre Nuestra Empresa y el Proyecto</h1>
-            <p class="text-slate-400 mt-3 max-w-2xl mx-auto">Plataforma integral de seguridad de base de datos y gestión de inventarios desarrollada para entornos empresariales de servicios IT y soporte técnico avanzado.</p>
+            <!-- nuevo: Etiqueta superior con acento verde Razer. -->
+            <span class="about-pill text-xs font-mono uppercase border px-3 py-1 rounded-full font-semibold">Equipo de Desarrollo UGB</span>
+            <!-- nuevo: Título principal en tinta oscura de alto contraste. -->
+            <h1 class="text-4xl font-extrabold text-[#111612] mt-4">Sobre Nuestra Empresa y el Proyecto</h1>
+            <!-- nuevo: Descripción en tono neutro legible sobre superficie hueso. -->
+            <p class="about-copy mt-3 max-w-2xl mx-auto">Plataforma integral de seguridad de base de datos y gestión de inventarios desarrollada para entornos empresariales de servicios IT y soporte técnico avanzado.</p>
         </div>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-8 mb-12">
-            <h2 class="text-xl font-bold text-cyan-400 mb-4">Institución y Asignatura</h2>
-            <ul class="space-y-2 text-sm text-slate-300">
-                <li><strong>Institución:</strong> Universidad Gerardo Barrios (UGB)</li>
-                <li><strong>Carrera:</strong> Ingeniería En Sistemas Y Redes Informáticas</li>
-                <li><strong>Asignatura:</strong>Programación III</li>
-                <li><strong>Docente:</strong> Ingeniero William Alexis</li>
+        <!-- nuevo: Bloque de institución y asignatura en superficie blanca con borde sutil. -->
+        <div class="about-card rounded-2xl p-8 mb-12">
+            <!-- nuevo: Subtítulo con acento verde Razer. -->
+            <h2 class="about-section-title text-xl font-bold mb-4">Institución y Asignatura</h2>
+            <ul class="about-copy space-y-2 text-sm">
+                <li><strong class="text-[#111612]">Institución:</strong> Universidad Gerardo Barrios (UGB)</li>
+                <li><strong class="text-[#111612]">Carrera:</strong> Ingeniería En Sistemas Y Redes Informáticas</li>
+                <li><strong class="text-[#111612]">Asignatura:</strong> Programación III</li>
+                <li><strong class="text-[#111612]">Docente:</strong> Ingeniero William Alexis</li>
             </ul>
         </div>
 
-        <h2 class="text-2xl font-bold text-white mb-6">Equipo de Estudiantes / Desarrolladores</h2>
+        <!-- nuevo: Título de equipo en tinta oscura. -->
+        <h2 class="text-2xl font-bold text-[#111612] mb-6">Equipo de Estudiantes / Desarrolladores</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
-                <p class="text-xs text-cyan-400 font-mono">Desarrollador / IT</p>
-                <h3 class="text-base font-bold text-white mt-1">Kevin Rafael Hernandez Solano</h3>
+            <!-- nuevo: Tarjeta de desarrollador en superficie blanca con rol en verde Razer oscuro. -->
+            <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Base de Datos</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Kevin Rafael Hernandez Solano</h3>
             </div>
-            <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
-                <p class="text-xs text-cyan-400 font-mono">Desarrollador / IT</p>
-                <h3 class="text-base font-bold text-white mt-1">Christian Alejandro Quijano Ayala</h3>
+            <!-- nuevo: Tarjeta de desarrollador en superficie blanca con rol en verde Razer oscuro. -->
+            <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Web</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Christian Alejandro Quijano Ayala</h3>
             </div>
-            <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
-                <p class="text-xs text-cyan-400 font-mono">Desarrollador / Web & Datos</p>
-                <h3 class="text-base font-bold text-white mt-1">Edwin Misael Quintanilla Quintanilla</h3>
+            <!-- nuevo: Tarjeta de desarrollador en superficie blanca con rol en verde Razer oscuro. -->
+            <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Web & Datos</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Edwin Misael Quintanilla Quintanilla</h3>
             </div>
-            <div class="bg-slate-950 border border-slate-800 p-6 rounded-xl">
-                <p class="text-xs text-cyan-400 font-mono">Desarrollador / IT</p>
-                <h3 class="text-base font-bold text-white mt-1">Michael Fabricio Guevara Reyes</h3>
+            <!-- nuevo: Tarjeta de desarrollador en superficie blanca con rol en verde Razer oscuro. -->
+            <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Web</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Michael Fabricio Guevara Reyes</h3>
+            </div>
+                        <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Inicio de Sesión</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Amilcar David Iglesias Buruca</h3>
+            </div>
+                        <div class="about-card p-6 rounded-xl transition">
+                <p class="about-accent-text text-xs font-mono font-semibold">Desarrollador / Inicio de Sesión</p>
+                <h3 class="text-base font-bold text-[#111612] mt-1">Emerson Selvin Saravia Majano</h3>
             </div>
         </div>
     </main>

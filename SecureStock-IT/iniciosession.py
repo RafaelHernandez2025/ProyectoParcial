@@ -39,17 +39,20 @@ auth = Blueprint("auth", __name__)
 #Esta parte crea un diccionario que almacena temporalmente dos usuarios de prueba, 
 # cada uno con su correo electrónico, nombre, hash de contraseña y rol. 
 # Su función es permitir la autenticación sin necesidad de consultar una base de datos
+# Nuevo: Se agrega la clave "tipo": "interno" en cada usuario para que el panel /dashboard pueda validar el tipo de cuenta al iniciar sesión.
 usuarios = {
     "almacen@securestock.com": {
         "nombre": "Usuario de Almacén",
         "password": generate_password_hash("admin123"),
-        "rol": "almacen"
+        "rol": "almacen",
+        "tipo": "interno"
     },
 
     "gerencia@securestock.com": {
         "nombre": "Usuario de Gerencia",
         "password": generate_password_hash("admin123"),
-        "rol": "gerencia"
+        "rol": "gerencia",
+        "tipo": "interno"
     }
 }
 
@@ -64,7 +67,8 @@ def login():
 
     if request.method == "GET":
 
-        return render_template("login.html")
+        # Nuevo: Permite recibir mensajes de error enviados por parámetro en la URL al cargar el formulario de login.
+        return render_template("login.html", error=request.args.get("error"))
 
     email = request.form.get("email", "").strip().lower()
 
@@ -103,10 +107,12 @@ def login():
 
         session.clear()
 
+        # Nuevo: Se incluye "tipo" dentro de la sesión del usuario para mantener compatibilidad con los permisos del dashboard.
         session["usuario"] = {
             "nombre": usuario["nombre"],
             "email": email,
-            "rol": usuario["rol"]
+            "rol": usuario["rol"],
+            "tipo": usuario["tipo"]
         }
 
         return redirect("/dashboard")
@@ -125,4 +131,5 @@ def logout():
 
     session.clear()
 
-    return redirect("/login")
+    # Nuevo: Redirige a la página principal "/" al cerrar sesión para evitar ciclos y mantener el flujo con el portal público.
+    return redirect("/")

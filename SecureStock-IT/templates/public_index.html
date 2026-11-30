@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SecureStock IT - Soluciones y Ensamble de Hardware</title>
+    <!-- nuevo: Se cargan fuentes Plus Jakarta Sans y JetBrains Mono para unificar la identidad visual. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -22,42 +26,175 @@
             }
         }
     </script>
+    <!-- nuevo: Estilos en <style> para aplicar base hueso/blanco puro, detalles verde Razer y tipografías del sistema. -->
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.portal-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .portal-header {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-color: var(--border-subtle);
+        }
+
+        .portal-nav {
+            color: var(--text-muted);
+        }
+
+        .portal-nav a:hover {
+            color: var(--razer-green-dark);
+        }
+
+        .portal-brand {
+            color: var(--text-ink);
+        }
+
+        .portal-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .portal-pill {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.5);
+        }
+
+        .portal-btn-primary {
+            background-color: var(--razer-green);
+            color: #0B120A;
+            box-shadow: 0 10px 20px -12px rgba(37, 138, 22, 0.65);
+        }
+
+        .portal-btn-primary:hover {
+            background-color: #38C221;
+            color: #070C07;
+        }
+
+        .portal-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 28px -18px rgba(17, 22, 18, 0.14);
+        }
+
+        .portal-card:hover {
+            border-color: rgba(68, 214, 44, 0.65);
+        }
+
+        .portal-step-badge {
+            background-color: var(--razer-green-soft);
+            border-color: rgba(68, 214, 44, 0.55);
+            color: var(--razer-green-dark);
+        }
+
+        .portal-accent-text {
+            color: var(--razer-green-dark);
+        }
+
+        .portal-divider {
+            border-color: var(--border-subtle);
+        }
+
+        .portal-footer {
+            background-color: var(--surface-white);
+            border-color: var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .portal-footer h5 {
+            color: var(--text-ink);
+        }
+
+        .portal-footer a:hover {
+            color: var(--razer-green-dark);
+        }
+
+        .portal-modal-backdrop {
+            background-color: rgba(17, 22, 18, 0.55);
+        }
+
+        .portal-modal-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .portal-input {
+            background-color: var(--surface-soft);
+            border-color: var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .portal-input:focus {
+            outline: none;
+            border-color: var(--razer-green);
+            box-shadow: 0 0 0 3px var(--razer-green-soft);
+            background-color: var(--surface-white);
+        }
+    </style>
 </head>
-<body class="bg-corporate-900 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+<!-- nuevo: Se aplica portal-body con fondo hueso, tinta oscura y selección verde Razer. -->
+<body class="portal-body font-sans antialiased selection:bg-[#44D62C] selection:text-[#0B120A]">
 
     <!-- Navbar Superior -->
-    <header class="border-b border-slate-800 bg-corporate-900/90 backdrop-blur sticky top-0 z-50">
+    <!-- nuevo: Cabecera clara con borde sutil y efecto cristal. -->
+    <header class="portal-header border-b backdrop-blur sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <a href="#" class="text-xl font-extrabold tracking-wider text-cyan-400">SecureStock <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800">IT</span></a>
+                <!-- nuevo: Logo en tinta oscura con badge IT en verde Razer. -->
+                <a href="#" class="portal-brand text-xl font-extrabold tracking-wider">SecureStock <span class="portal-badge text-xs px-2 py-0.5 rounded border">IT</span></a>
             </div>
 
             <!-- Menú PC -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#inicio" class="hover:text-cyan-400 transition">Inicio</a>
-                <a href="#componentes" class="hover:text-cyan-400 transition">Catálogo</a>
-                <a href="#servicios" class="hover:text-cyan-400 transition">Servicios Técnicos</a>
+            <!-- nuevo: Navegación con hover en verde Razer oscuro. -->
+            <nav class="portal-nav hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#inicio" class="transition">Inicio</a>
+                <a href="#componentes" class="transition">Catálogo</a>
+                <a href="#servicios" class="transition">Servicios Técnicos</a>
             </nav>
 
             <!-- Acciones Derecha (Login Universal / Usuario) -->
             <div class="hidden md:flex items-center space-x-4">
                 {% if usuario %}
-                    <div class="flex items-center space-x-3 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700">
-                        <span class="text-xs text-cyan-300 font-medium">{{ usuario.nombre }}</span>
+                    <!-- nuevo: Chip de sesión activa sobre superficie hueso con borde sutil. -->
+                    <div class="flex items-center space-x-3 bg-[#FAFAF8] px-4 py-2 rounded-xl border border-[#E2E6DF]">
+                        <span class="portal-accent-text text-xs font-semibold">{{ usuario.nombre }}</span>
                         {% if usuario.tipo == 'interno' %}
-                            <a href="/dashboard" class="text-xs bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-1 rounded transition">Panel ERP</a>
+                            <a href="/dashboard" class="portal-btn-primary text-xs px-3 py-1 rounded font-semibold transition">Panel ERP</a>
                         {% endif %}
-                        <a href="/logout" class="text-xs text-rose-400 hover:text-rose-300">Salir</a>
+                        <a href="/logout" class="text-xs text-rose-600 hover:text-rose-500 font-medium">Salir</a>
                     </div>
                 {% else %}
-                    <button onclick="abrirModalLogin()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-cyan-950 transition">
+                    <!-- nuevo: Botón principal de iniciar sesión en verde Razer. -->
+                    <button onclick="abrirModalLogin()" class="portal-btn-primary px-5 py-2.5 font-semibold text-xs rounded-xl transition">
                         Iniciar Sesión
                     </button>
                 {% endif %}
             </div>
 
             <!-- Botón Hamburguesa Móvil -->
-            <button onclick="toggleMenu()" class="md:hidden text-slate-300 hover:text-white focus:outline-none">
+            <!-- nuevo: Botón móvil con contraste sobre fondo claro. -->
+            <button onclick="toggleMenu()" class="md:hidden text-[#111612] hover:text-[#258A16] focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -65,17 +202,18 @@
         </div>
 
         <!-- Menú Desplegable Móvil -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-6 bg-corporate-900 border-b border-slate-800 space-y-3">
-            <a href="#inicio" class="block text-sm text-slate-300 hover:text-cyan-400">Inicio</a>
-            <a href="#componentes" class="block text-sm text-slate-300 hover:text-cyan-400">Catálogo</a>
-            <a href="#servicios" class="block text-sm text-slate-300 hover:text-cyan-400">Servicios Técnicos</a>
-            <div class="pt-4 border-t border-slate-800">
+        <!-- nuevo: Menú desplegable móvil en superficie blanca con borde sutil. -->
+        <div id="mobile-menu" class="portal-nav portal-divider hidden md:hidden px-6 pt-2 pb-6 bg-[#FFFFFF] border-b space-y-3">
+            <a href="#inicio" class="block text-sm transition">Inicio</a>
+            <a href="#componentes" class="block text-sm transition">Catálogo</a>
+            <a href="#servicios" class="block text-sm transition">Servicios Técnicos</a>
+            <div class="portal-divider pt-4 border-t">
                 {% if usuario %}
-                    <p class="text-xs text-cyan-400 mb-2">{{ usuario.nombre }}</p>
-                    {% if usuario.tipo == 'interno' %}<a href="/dashboard" class="block text-xs bg-cyan-600 text-center py-2 rounded mb-2 text-white">Ir al Panel ERP</a>{% endif %}
-                    <a href="/logout" class="block text-xs text-rose-400 text-center py-1">Cerrar Sesión</a>
+                    <p class="portal-accent-text text-xs font-semibold mb-2">{{ usuario.nombre }}</p>
+                    {% if usuario.tipo == 'interno' %}<a href="/dashboard" class="portal-btn-primary block text-xs text-center py-2 rounded mb-2 font-semibold">Ir al Panel ERP</a>{% endif %}
+                    <a href="/logout" class="block text-xs text-rose-600 text-center py-1 font-medium">Cerrar Sesión</a>
                 {% else %}
-                    <button onclick="abrirModalLogin()" class="w-full py-2 bg-cyan-600 text-white text-xs font-semibold rounded-lg">Iniciar Sesión</button>
+                    <button onclick="abrirModalLogin()" class="portal-btn-primary w-full py-2 text-xs font-semibold rounded-lg">Iniciar Sesión</button>
                 {% endif %}
             </div>
         </div>
@@ -83,55 +221,63 @@
 
     <!-- Hero Section -->
     <section id="inicio" class="py-24 px-6 text-center max-w-4xl mx-auto">
-        <span class="text-xs font-mono uppercase bg-cyan-950/80 text-cyan-400 border border-cyan-800 px-3 py-1.5 rounded-full">Infraestructura Tecnológica & Seguridad Trazable</span>
-        <h2 class="text-4xl md:text-6xl font-extrabold text-white mt-6 tracking-tight">Ensamble Especializado y Soporte Técnico Avanzado</h2>
-        <p class="text-slate-400 mt-6 text-base md:text-lg">Soluciones integrales corporativas y particulares con control de inventarios seguro y trazabilidad en tiempo real.</p>
+        <!-- nuevo: Etiqueta superior con acento verde Razer. -->
+        <span class="portal-pill text-xs font-mono uppercase border px-3 py-1.5 rounded-full font-semibold">Infraestructura Tecnológica & Seguridad Trazable</span>
+        <!-- nuevo: Título principal en tinta oscura de alto contraste. -->
+        <h2 class="text-4xl md:text-6xl font-extrabold text-[#111612] mt-6 tracking-tight">Ensamble Especializado y Soporte Técnico Avanzado</h2>
+        <!-- nuevo: Subtítulo en gris neutro legible sobre hueso. -->
+        <p class="text-[#5A635C] mt-6 text-base md:text-lg">Soluciones integrales corporativas y particulares con control de inventarios seguro y trazabilidad en tiempo real.</p>
     </section>
 
 <!-- Sección de Servicios Técnicos Interactivos -->
-    <section id="servicios" class="max-w-7xl mx-auto px-6 py-16 border-t border-slate-800/80">
+    <!-- nuevo: Divisor superior sutil en la sección de servicios. -->
+    <section id="servicios" class="portal-divider max-w-7xl mx-auto px-6 py-16 border-t">
         <div class="text-center max-w-2xl mx-auto mb-12">
-            <h3 class="text-2xl md:text-3xl font-bold text-white">Nuestros Módulos y Servicios Especializados</h3>
-            <p class="text-sm text-slate-400 mt-2">Haz clic en cualquier servicio para acceder al portal operativo completo.</p>
+            <!-- nuevo: Título y subtítulo adaptados a fondo claro. -->
+            <h3 class="text-2xl md:text-3xl font-bold text-[#111612]">Nuestros Módulos y Servicios Especializados</h3>
+            <p class="text-sm text-[#5A635C] mt-2">Haz clic en cualquier servicio para acceder al portal operativo completo.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Servicio 1 -->
-            <div class="bg-slate-800/40 border border-slate-800 p-8 rounded-2xl hover:border-cyan-700/50 transition flex flex-col justify-between">
+            <!-- nuevo: Tarjeta blanca con borde sutil y botón en verde Razer. -->
+            <div class="portal-card p-8 rounded-2xl transition flex flex-col justify-between">
                 <div>
-                    <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 font-bold mb-4">01</div>
-                    <h4 class="text-lg font-bold text-white">Recepción y Admisión de Equipos</h4>
-                    <p class="text-sm text-slate-400 mt-2">Registro digital obligatorio con captura fotográfica y respaldo técnico automatizado mediante reportes AIDA64.</p>
+                    <div class="portal-step-badge w-10 h-10 rounded-xl border flex items-center justify-center font-bold mb-4">01</div>
+                    <h4 class="text-lg font-bold text-[#111612]">Recepción y Admisión de Equipos</h4>
+                    <p class="text-sm text-[#5A635C] mt-2">Registro digital obligatorio con captura fotográfica y respaldo técnico automatizado mediante reportes AIDA64.</p>
                 </div>
-                <div class="mt-8 pt-4 border-t border-slate-800/80">
-                    <a href="/servicio/recepcion" class="inline-flex items-center justify-center w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-cyan-950 transition">
+                <div class="portal-divider mt-8 pt-4 border-t">
+                    <a href="/servicio/recepcion" class="portal-btn-primary inline-flex items-center justify-center w-full py-2.5 font-semibold text-xs rounded-xl transition">
                         Acceder al Módulo &rarr;
                     </a>
                 </div>
             </div>
 
             <!-- Servicio 2 -->
-            <div class="bg-slate-800/40 border border-slate-800 p-8 rounded-2xl hover:border-cyan-700/50 transition flex flex-col justify-between">
+            <!-- nuevo: Tarjeta blanca con borde sutil y botón en verde Razer. -->
+            <div class="portal-card p-8 rounded-2xl transition flex flex-col justify-between">
                 <div>
-                    <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 font-bold mb-4">02</div>
-                    <h4 class="text-lg font-bold text-white">Mesa de Trabajo y Diagnóstico</h4>
-                    <p class="text-sm text-slate-400 mt-2">Laboratorio especializado para mantenimiento preventivo, correctivo y ensamblaje de estaciones de alto rendimiento.</p>
+                    <div class="portal-step-badge w-10 h-10 rounded-xl border flex items-center justify-center font-bold mb-4">02</div>
+                    <h4 class="text-lg font-bold text-[#111612]">Mesa de Trabajo y Diagnóstico</h4>
+                    <p class="text-sm text-[#5A635C] mt-2">Laboratorio especializado para mantenimiento preventivo, correctivo y ensamblaje de estaciones de alto rendimiento.</p>
                 </div>
-                <div class="mt-8 pt-4 border-t border-slate-800/80">
-                    <a href="/servicio/diagnostico" class="inline-flex items-center justify-center w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-cyan-950 transition">
+                <div class="portal-divider mt-8 pt-4 border-t">
+                    <a href="/servicio/diagnostico" class="portal-btn-primary inline-flex items-center justify-center w-full py-2.5 font-semibold text-xs rounded-xl transition">
                         Ver Protocolos &rarr;
                     </a>
                 </div>
             </div>
 
             <!-- Servicio 3 -->
-            <div class="bg-slate-800/40 border border-slate-800 p-8 rounded-2xl hover:border-cyan-700/50 transition flex flex-col justify-between">
+            <!-- nuevo: Tarjeta blanca con borde sutil y botón en verde Razer. -->
+            <div class="portal-card p-8 rounded-2xl transition flex flex-col justify-between">
                 <div>
-                    <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 font-bold mb-4">03</div>
-                    <h4 class="text-lg font-bold text-white">Control de Inventarios & QR</h4>
-                    <p class="text-sm text-slate-400 mt-2">Trazabilidad estricta de componentes (GPUs, CPUs, SSDs NVMe) con alertas automáticas ante mermas o descuadres.</p>
+                    <div class="portal-step-badge w-10 h-10 rounded-xl border flex items-center justify-center font-bold mb-4">03</div>
+                    <h4 class="text-lg font-bold text-[#111612]">Control de Inventarios & QR</h4>
+                    <p class="text-sm text-[#5A635C] mt-2">Trazabilidad estricta de componentes (GPUs, CPUs, SSDs NVMe) con alertas automáticas ante mermas o descuadres.</p>
                 </div>
-                <div class="mt-8 pt-4 border-t border-slate-800/80">
-                    <a href="/servicio/inventario-qr" class="inline-flex items-center justify-center w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-cyan-950 transition">
+                <div class="portal-divider mt-8 pt-4 border-t">
+                    <a href="/servicio/inventario-qr" class="portal-btn-primary inline-flex items-center justify-center w-full py-2.5 font-semibold text-xs rounded-xl transition">
                         Ver Trazabilidad &rarr;
                     </a>
                 </div>
@@ -140,19 +286,22 @@
     </section>
 
     <!-- Catálogo de Componentes -->
-    <section id="componentes" class="max-w-7xl mx-auto px-6 py-16 border-t border-slate-800/80">
-        <h3 class="text-2xl font-bold text-slate-100 mb-8">Stock Disponible en Almacén</h3>
+    <!-- nuevo: Divisor superior sutil en el catálogo de componentes. -->
+    <section id="componentes" class="portal-divider max-w-7xl mx-auto px-6 py-16 border-t">
+        <!-- nuevo: Título de catálogo en tinta oscura. -->
+        <h3 class="text-2xl font-bold text-[#111612] mb-8">Stock Disponible en Almacén</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {% for item in componentes %}
-            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-800 transition">
+            <!-- nuevo: Tarjeta de producto en superficie blanca con badges y precio en verde Razer. -->
+            <div class="portal-card rounded-2xl p-6 flex flex-col justify-between transition">
                 <div>
-                    <span class="text-[10px] font-mono text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-900">ID: {{ item.id_producto }}</span>
-                    <h4 class="text-lg font-bold text-white mt-3">{{ item.modelo }}</h4>
-                    <p class="text-2xl font-extrabold text-cyan-400 mt-2">${{ "%.2f"|format(item.precio) }}</p>
+                    <span class="portal-pill text-[10px] font-mono px-2 py-0.5 rounded border">ID: {{ item.id_producto }}</span>
+                    <h4 class="text-lg font-bold text-[#111612] mt-3">{{ item.modelo }}</h4>
+                    <p class="portal-accent-text text-2xl font-extrabold font-mono mt-2">${{ "%.2f"|format(item.precio) }}</p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-xs">
-                    <span class="text-slate-400">Existencias: <strong class="text-slate-200">{{ item.existencias }} un.</strong></span>
-                    <span class="text-emerald-400 font-medium">Disponible</span>
+                <div class="portal-divider mt-6 pt-4 border-t flex justify-between items-center text-xs">
+                    <span class="text-[#5A635C]">Existencias: <strong class="text-[#111612]">{{ item.existencias }} un.</strong></span>
+                    <span class="portal-accent-text font-semibold">Disponible</span>
                 </div>
             </div>
             {% endfor %}
@@ -160,79 +309,82 @@
     </section>
 
     <!-- Footer Completo Estilo iLovePDF -->
-    <footer class="border-t border-slate-800 bg-corporate-950 text-slate-400 text-sm mt-20">
+    <!-- nuevo: Footer en superficie blanca con borde superior sutil. -->
+    <footer class="portal-footer border-t text-sm mt-20">
         <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
             <div>
-                <h5 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">PRODUCTO</h5>
+                <h5 class="font-semibold text-xs uppercase tracking-wider mb-4">PRODUCTO</h5>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="#inicio" class="hover:text-cyan-400 transition">Inicio</a></li>
-                    <li><a href="#componentes" class="hover:text-cyan-400 transition">Hardware</a></li>
-                    <li><a href="#servicios" class="hover:text-cyan-400 transition">Servicios</a></li>
+                    <li><a href="#inicio" class="transition">Inicio</a></li>
+                    <li><a href="#componentes" class="transition">Hardware</a></li>
+                    <li><a href="#servicios" class="transition">Servicios</a></li>
                 </ul>
             </div>
             <div>
-                <h5 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">RECURSOS</h5>
+                <h5 class="font-semibold text-xs uppercase tracking-wider mb-4">RECURSOS</h5>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="#" class="hover:text-cyan-400 transition">Documentación IT</a></li>
-                    <li><a href="#" class="hover:text-cyan-400 transition">Manual Operativo</a></li>
-                    <li><a href="#" class="hover:text-cyan-400 transition">Portal UGB</a></li>
+                    <li><a href="#" class="transition">Documentación IT</a></li>
+                    <li><a href="#" class="transition">Manual Operativo</a></li>
+                    <li><a href="#" class="transition">Portal UGB</a></li>
                 </ul>
             </div>
             <div>
-                <h5 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">SOLUCIONES</h5>
+                <h5 class="font-semibold text-xs uppercase tracking-wider mb-4">SOLUCIONES</h5>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="#" class="hover:text-cyan-400 transition">Empresas IT</a></li>
-                    <li><a href="#" class="hover:text-cyan-400 transition">Soporte Avanzado</a></li>
+                    <li><a href="#" class="transition">Empresas IT</a></li>
+                    <li><a href="#" class="transition">Soporte Avanzado</a></li>
                 </ul>
             </div>
             <div>
-                <h5 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">LEGAL</h5>
+                <h5 class="font-semibold text-xs uppercase tracking-wider mb-4">LEGAL</h5>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="/seguridad" class="hover:text-cyan-400 transition">Seguridad CID</a></li>
-                    <li><a href="#" class="hover:text-cyan-400 transition">Privacidad de Datos</a></li>
-                    <li><a href="/terminos" class="hover:text-cyan-400 transition">Términos y Condiciones</a></li>
+                    <li><a href="/seguridad" class="transition">Seguridad CID</a></li>
+                    <li><a href="#" class="transition">Privacidad de Datos</a></li>
+                    <li><a href="/terminos" class="transition">Términos y Condiciones</a></li>
                 </ul>
             </div>
             <div>
-                <h5 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">EMPRESA</h5>
+                <h5 class="font-semibold text-xs uppercase tracking-wider mb-4">EMPRESA</h5>
                 <ul class="space-y-2.5 text-xs">
-                    <li><a href="/sobre-nosotros" class="hover:text-cyan-400 transition">Sobre Nosotros</a></li>
-                    <li><a href="/contacto" class="hover:text-cyan-400 transition">Contacto Taller</a></li>
+                    <li><a href="/sobre-nosotros" class="transition">Sobre Nosotros</a></li>
+                    <li><a href="/contacto" class="transition">Contacto Taller</a></li>
                 </ul>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-6 py-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center text-xs">
+        <!-- nuevo: Barra inferior del footer con borde sutil sobre blanco. -->
+        <div class="portal-divider max-w-7xl mx-auto px-6 py-8 border-t flex flex-col md:flex-row justify-between items-center text-xs">
             <p>SecureStock IT Enterprise &copy; 2026 - Universidad Gerardo Barrios (UGB)</p>
             <div class="flex space-x-6 mt-4 md:mt-0">
-                <span class="hover:text-white cursor-pointer">Twitter/X</span>
-                <span class="hover:text-white cursor-pointer">LinkedIn</span>
-                <span class="hover:text-white cursor-pointer">GitHub</span>
+                <span class="hover:text-[#258A16] cursor-pointer">Twitter/X</span>
+                <span class="hover:text-[#258A16] cursor-pointer">LinkedIn</span>
+                <span class="hover:text-[#258A16] cursor-pointer">GitHub</span>
             </div>
         </div>
     </footer>
 
     <!-- MODAL DE LOGIN UNIVERSAL (Oculto por defecto) -->
-    <div id="modal-login" class="fixed inset-0 bg-corporate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-8 relative shadow-2xl">
-            <button onclick="cerrarModalLogin()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">&times;</button>
+    <!-- nuevo: Backdrop y tarjeta del modal adaptados a estética clara con acento verde Razer. -->
+    <div id="modal-login" class="portal-modal-backdrop fixed inset-0 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="portal-modal-card rounded-2xl w-full max-w-md p-8 relative shadow-2xl">
+            <button onclick="cerrarModalLogin()" class="absolute top-4 right-4 text-[#5A635C] hover:text-[#111612] text-lg">&times;</button>
             <div class="text-center mb-6">
-                <h3 class="text-xl font-bold text-white">Acceso al Sistema</h3>
-                <p class="text-xs text-slate-400 mt-1">Ingresa con tus credenciales corporativas o de cliente.</p>
+                <h3 class="text-xl font-bold text-[#111612]">Acceso al Sistema</h3>
+                <p class="text-xs text-[#5A635C] mt-1">Ingresa con tus credenciales corporativas o de cliente.</p>
             </div>
             <form action="/login" method="POST" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1">Correo Electrónico</label>
-                    <input type="email" name="email" required placeholder="correo@empresa.com" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                    <label class="block text-xs font-medium text-[#5A635C] mb-1">Correo Electrónico</label>
+                    <input type="email" name="email" required placeholder="correo@empresa.com" class="portal-input w-full px-4 py-2.5 border rounded-lg text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1">Contraseña</label>
-                    <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                    <label class="block text-xs font-medium text-[#5A635C] mb-1">Contraseña</label>
+                    <input type="password" name="password" required placeholder="••••••••" class="portal-input w-full px-4 py-2.5 border rounded-lg text-sm">
                 </div>
-                <button type="submit" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-lg text-sm transition shadow-lg shadow-cyan-950">
+                <button type="submit" class="portal-btn-primary w-full py-3 font-semibold rounded-lg text-sm transition">
                     Ingresar
                 </button>
             </form>
-            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500 text-center">
+            <div class="portal-divider mt-4 pt-3 border-t text-[11px] text-[#5A635C] text-center">
                 <p>Prueba Gerencia: gerencia@securestock.com | admin123</p>
                 <p>Prueba Cliente: cliente@gmail.com | user123</p>
             </div>

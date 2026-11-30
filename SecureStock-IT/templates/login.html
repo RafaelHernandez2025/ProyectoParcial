@@ -4,24 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SecureStock IT - Autenticación Segura</title>
+    <!-- nuevo: Se cargan fuentes Plus Jakarta Sans y JetBrains Mono para la nueva tipografía limpia y técnica. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* nuevo: Variables de paleta hueso/blanco puro y verde estilo Razer junto con fuentes personalizadas. */
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        /* nuevo: Tipografía base de la vista de autenticación. */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* nuevo: Fuente monoespaciada para credenciales y códigos. */
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+
+        /* nuevo: Estilos visuales hueso/blanco con acentos verdes Razer aplicados a los elementos de la tarjeta. */
+        .login-body {
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .login-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 45px -18px rgba(17, 22, 18, 0.14), 0 0 0 1px rgba(68, 214, 44, 0.08);
+        }
+
+        .login-accent-glow {
+            background: radial-gradient(circle, var(--razer-green-soft) 0%, rgba(68, 214, 44, 0) 70%);
+        }
+
+        .login-brand-title {
+            color: var(--text-ink);
+        }
+
+        .login-brand-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .login-subtitle,
+        .login-label {
+            color: var(--text-muted);
+        }
+
+        .login-input {
+            background-color: var(--surface-soft);
+            border-color: var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--razer-green);
+            box-shadow: 0 0 0 3px var(--razer-green-soft);
+            background-color: var(--surface-white);
+        }
+
+        .login-btn {
+            background-color: var(--razer-green);
+            color: #0B120A;
+            box-shadow: 0 10px 20px -10px rgba(37, 138, 22, 0.65);
+        }
+
+        .login-btn:hover {
+            background-color: #38C221;
+            color: #070C07;
+        }
+
+        .login-footer {
+            border-color: var(--border-subtle);
+        }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans flex items-center justify-center h-screen">
+<!-- nuevo: Se aplican clases de fondo hueso y texto oscuro manteniendo el centrado de pantalla. -->
+<body class="login-body font-sans flex items-center justify-center h-screen">
 
-    <div class="w-full max-w-md p-8 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl animate-fade-in relative overflow-hidden">
+    <!-- nuevo: Tarjeta en blanco puro con borde sutil y sombra limpia. -->
+    <div class="login-card w-full max-w-md p-8 rounded-2xl animate-fade-in relative overflow-hidden">
         <!-- Accent Glow -->
-        <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <!-- nuevo: Resplandor suave en verde Razer en la esquina superior derecha. -->
+        <div class="login-accent-glow absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl pointer-events-none"></div>
 
         <div class="text-center mb-6">
-            <h1 class="text-2xl font-bold tracking-wider text-cyan-400">SecureStock <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded border border-cyan-800">IT</span></h1>
-            <p class="text-xs text-slate-400 mt-2">Acceso a Plataforma ERP & Seguridad SQL Server</p>
+            <!-- nuevo: Título en tinta oscura con badge IT en verde Razer. -->
+            <h1 class="login-brand-title text-2xl font-bold tracking-wider">SecureStock <span class="login-brand-badge text-xs px-2 py-0.5 rounded border">IT</span></h1>
+            <!-- nuevo: Subtítulo con tono neutro legible sobre blanco. -->
+            <p class="login-subtitle text-xs mt-2">Acceso a Plataforma ERP & Seguridad SQL Server</p>
         </div>
 
         {% if error %}
@@ -32,25 +124,31 @@
 
         <form id="form-login" action="/login" method="POST" onsubmit="return validarLogin(event)" class="space-y-4">
             <div>
-                <label class="block text-xs font-medium text-slate-400 mb-1">Correo Corporativo</label>
+                <!-- nuevo: Etiqueta en tono neutro sobre superficie clara. -->
+                <label class="login-label block text-xs font-medium mb-1">Correo Corporativo</label>
+                <!-- nuevo: Input sobre fondo hueso suave con foco en verde Razer. -->
                 <input type="email" id="email" name="email" placeholder="almacen@securestock.com" 
-                       class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition">
+                       class="login-input w-full px-4 py-2.5 border rounded-lg text-sm transition">
                 <span id="err-email" class="text-rose-500 text-[10px] hidden">Por favor ingresa un correo válido.</span>
             </div>
 
             <div>
-                <label class="block text-xs font-medium text-slate-400 mb-1">Contraseña</label>
+                <!-- nuevo: Etiqueta en tono neutro sobre superficie clara. -->
+                <label class="login-label block text-xs font-medium mb-1">Contraseña</label>
+                <!-- nuevo: Input de contraseña sobre fondo hueso suave con foco en verde Razer. -->
                 <input type="password" id="password" name="password" placeholder="••••••••" 
-                       class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition">
+                       class="login-input w-full px-4 py-2.5 border rounded-lg text-sm transition">
                 <span id="err-password" class="text-rose-500 text-[10px] hidden">La contraseña no puede estar vacía.</span>
             </div>
 
-            <button type="submit" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-lg text-sm transition duration-200 shadow-lg shadow-cyan-950">
+            <!-- nuevo: Botón principal en verde Razer con alto contraste. -->
+            <button type="submit" class="login-btn w-full py-3 font-semibold rounded-lg text-sm transition duration-200">
                 Iniciar Sesión Segura
             </button>
         </form>
 
-        <div class="mt-6 pt-4 border-t border-slate-800 text-center">
+        <!-- nuevo: Separador inferior con borde sutil sobre blanco. -->
+        <div class="login-footer mt-6 pt-4 border-t text-center">
             <p class="text-[11px] text-slate-500">Credenciales de prueba:</p>
             <p class="text-[10px] text-slate-400 font-mono mt-1">almacen@securestock.com | admin123</p>
             <p class="text-[10px] text-slate-400 font-mono">gerencia@securestock.com | admin123</p>
