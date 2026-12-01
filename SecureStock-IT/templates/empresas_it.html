@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones para Empresas IT - SecureStock IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.emp-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .emp-header {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-color: var(--border-subtle);
+        }
+
+        .emp-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .emp-back-btn {
+            background-color: var(--surface-soft);
+            border-color: var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .emp-back-btn:hover {
+            border-color: var(--razer-green);
+            color: var(--razer-green-dark);
+        }
+
+        .emp-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 36px -20px rgba(17, 22, 18, 0.14);
+        }
+
+        .emp-subcard {
+            background-color: var(--surface-soft);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .emp-accent-title {
+            border-left: 4px solid var(--razer-green);
+            padding-left: 0.85rem;
+        }
+
+        .emp-tag {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border: 1px solid rgba(68, 214, 44, 0.45);
+        }
+
+        .emp-copy {
+            color: var(--text-muted);
+        }
+
+        .emp-btn-primary {
+            background-color: var(--razer-green);
+            color: #0D140E;
+            font-weight: 700;
+        }
+
+        .emp-btn-primary:hover {
+            background-color: #36C220;
+        }
+    </style>
+</head>
+<body class="emp-body antialiased">
+    <header class="emp-header border-b px-6 md:px-10 h-20 flex items-center justify-between sticky top-0 z-50 backdrop-blur">
+        <a href="/" class="text-xl font-bold text-[#111612] tracking-tight">
+            SecureStock <span class="emp-badge text-xs px-2 py-0.5 rounded border">IT</span>
+        </a>
+        <a href="/" class="emp-back-btn px-4 py-2 font-medium text-xs rounded-xl border transition flex items-center space-x-2 shadow-sm">
+            <span>&larr; Volver al Inicio</span>
+        </a>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="emp-tag text-xs font-mono uppercase px-3 py-1 rounded-full font-semibold">
+                    Soluciones Corporativas &bull; Control de Activos
+                </span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-[#111612] mt-4 tracking-tight">
+                    Infraestructura y Control de Hardware para Empresas IT
+                </h1>
+                <p class="emp-copy mt-3 text-sm md:text-base max-w-2xl leading-relaxed">
+                    Diseñado para organizaciones, integradores y centros de servicio que requieren trazabilidad estricta de piezas críticas, segregación de funciones y continuidad operativa.
+                </p>
+            </div>
+            <a href="/contacto" class="emp-btn-primary px-5 py-3 rounded-xl text-xs uppercase tracking-wider font-mono transition shrink-0 text-center">
+                Solicitar Evaluación
+            </a>
+        </div>
+
+        <section class="emp-card rounded-2xl p-7 md:p-8">
+            <h2 class="emp-accent-title text-lg font-bold text-[#111612] mb-6">
+                Capacidades Clave para Entornos Empresariales
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="emp-subcard rounded-xl p-5">
+                    <span class="font-mono text-xs font-bold text-[#258A16]">01 / INVENTARIO</span>
+                    <h3 class="text-sm font-bold text-[#111612] mt-1">Trazabilidad por QR y Stock Real</h3>
+                    <p class="emp-copy text-xs mt-2 leading-relaxed">
+                        Control de componentes de alto valor (GPUs, CPUs, RAM, NVMe, fuentes y placas) con validación de movimientos y detección de salidas sin respaldo.
+                    </p>
+                </div>
+
+                <div class="emp-subcard rounded-xl p-5">
+                    <span class="font-mono text-xs font-bold text-[#258A16]">02 / GOBERNANZA</span>
+                    <h3 class="text-sm font-bold text-[#111612] mt-1">Segregación de Roles y Auditoría</h3>
+                    <p class="emp-copy text-xs mt-2 leading-relaxed">
+                        Separación clara entre recepción, soporte técnico, almacén, facturación y gerencia, con trazabilidad de operaciones y revocación ágil de accesos.
+                    </p>
+                </div>
+
+                <div class="emp-subcard rounded-xl p-5">
+                    <span class="font-mono text-xs font-bold text-[#258A16]">03 / CONTINUIDAD</span>
+                    <h3 class="text-sm font-bold text-[#111612] mt-1">Respaldos y Recuperación Rápida</h3>
+                    <p class="emp-copy text-xs mt-2 leading-relaxed">
+                        Esquema de respaldo escalonado y cifrado para reducir el impacto ante fallos de hardware, errores humanos o incidentes de seguridad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="emp-card rounded-2xl p-7 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <h2 class="text-base font-bold text-[#111612]">¿Gestionas un parque de equipos o un área de soporte?</h2>
+                <p class="emp-copy text-xs md:text-sm mt-1">
+                    Revisa nuestro <a href="/crud" class="text-[#258A16] font-semibold underline">Catálogo / CRUD de Inventario</a> o coordina una atención directa desde <a href="/contacto" class="text-[#258A16] font-semibold underline">Contacto Taller</a>.
+                </p>
+            </div>
+            <a href="/documentacion" class="emp-back-btn px-4 py-2.5 rounded-xl border text-xs font-semibold transition shrink-0">
+                Explorar Documentación IT &rarr;
+            </a>
+        </section>
+    </main>
+</body>
+</html>

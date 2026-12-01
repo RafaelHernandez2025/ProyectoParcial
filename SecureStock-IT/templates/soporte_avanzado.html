@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico Avanzado - SecureStock IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.sup-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .sup-header {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-color: var(--border-subtle);
+        }
+
+        .sup-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .sup-back-btn {
+            background-color: var(--surface-soft);
+            border-color: var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .sup-back-btn:hover {
+            border-color: var(--razer-green);
+            color: var(--razer-green-dark);
+        }
+
+        .sup-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 36px -20px rgba(17, 22, 18, 0.14);
+        }
+
+        .sup-subcard {
+            background-color: var(--surface-soft);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .sup-accent-title {
+            border-left: 4px solid var(--razer-green);
+            padding-left: 0.85rem;
+        }
+
+        .sup-tag {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border: 1px solid rgba(68, 214, 44, 0.45);
+        }
+
+        .sup-copy {
+            color: var(--text-muted);
+        }
+
+        .sup-btn-primary {
+            background-color: var(--razer-green);
+            color: #0D140E;
+            font-weight: 700;
+        }
+
+        .sup-btn-primary:hover {
+            background-color: #36C220;
+        }
+    </style>
+</head>
+<body class="sup-body antialiased">
+    <header class="sup-header border-b px-6 md:px-10 h-20 flex items-center justify-between sticky top-0 z-50 backdrop-blur">
+        <a href="/" class="text-xl font-bold text-[#111612] tracking-tight">
+            SecureStock <span class="sup-badge text-xs px-2 py-0.5 rounded border">IT</span>
+        </a>
+        <a href="/" class="sup-back-btn px-4 py-2 font-medium text-xs rounded-xl border transition flex items-center space-x-2 shadow-sm">
+            <span>&larr; Volver al Inicio</span>
+        </a>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
+        <div>
+            <span class="sup-tag text-xs font-mono uppercase px-3 py-1 rounded-full font-semibold">
+                Mesa de Trabajo Especializada &bull; Diagnóstico y Ensamble
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-[#111612] mt-4 tracking-tight">
+                Soporte Técnico Avanzado y Ensamble de Precisión
+            </h1>
+            <p class="sup-copy mt-3 text-sm md:text-base max-w-3xl leading-relaxed">
+                Atención técnica para estaciones de trabajo, equipos de alto rendimiento y diagnóstico seguro bajo protocolos que protegen tanto la integridad del hardware como la privacidad del cliente.
+            </p>
+        </div>
+
+        <section class="sup-card rounded-2xl p-7 md:p-8">
+            <h2 class="sup-accent-title text-lg font-bold text-[#111612] mb-6">
+                Servicios Especializados de Laboratorio
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="sup-subcard rounded-xl p-5">
+                    <h3 class="text-sm font-bold text-[#111612]">Diagnóstico Aislado sin Intrusión</h3>
+                    <p class="sup-copy text-xs mt-2 leading-relaxed">
+                        Pruebas de estrés, memoria, térmicas y almacenamiento en entornos aislados, evitando exposición indebida de archivos personales y registrando evidencias claras.
+                    </p>
+                </div>
+
+                <div class="sup-subcard rounded-xl p-5">
+                    <h3 class="text-sm font-bold text-[#111612]">Ensamble y Compatibilidad de PC Builds</h3>
+                    <p class="sup-copy text-xs mt-2 leading-relaxed">
+                        Integración y validación de configuraciones a medida con verificación de compatibilidad de componentes, flujo térmico y pruebas de estabilidad.
+                    </p>
+                </div>
+
+                <div class="sup-subcard rounded-xl p-5">
+                    <h3 class="text-sm font-bold text-[#111612]">Mantenimiento Preventivo y Correctivo</h3>
+                    <p class="sup-copy text-xs mt-2 leading-relaxed">
+                        Limpieza profunda, renovación térmica, revisión de líneas de alimentación y reemplazo de piezas con refacciones verificadas.
+                    </p>
+                </div>
+
+                <div class="sup-subcard rounded-xl p-5">
+                    <h3 class="text-sm font-bold text-[#111612]">Acompañamiento Post-Servicio y Garantías</h3>
+                    <p class="sup-copy text-xs mt-2 leading-relaxed">
+                        Trazabilidad de órdenes, registro de intervenciones y respaldo de garantías con control estricto de fechas y condiciones.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-6 border-t border-[#E2E6DF] flex flex-wrap gap-3">
+                <a href="/servicio/recepcion" class="sup-btn-primary px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-mono transition">
+                    Registrar Admisión de Equipo
+                </a>
+                <a href="/servicio/diagnostico" class="sup-back-btn px-5 py-2.5 rounded-xl border text-xs font-semibold transition">
+                    Ver Detalle de Diagnóstico
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

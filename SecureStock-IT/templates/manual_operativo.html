@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Operativo del Taller - SecureStock IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-bone: #F5F6F3;
+            --surface-white: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border-subtle: #E2E6DF;
+            --text-ink: #111612;
+            --text-muted: #5A635C;
+            --razer-green: #44D62C;
+            --razer-green-dark: #258A16;
+            --razer-green-soft: rgba(68, 214, 44, 0.14);
+        }
+
+        body.manual-body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bone);
+            color: var(--text-ink);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .manual-header {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-color: var(--border-subtle);
+        }
+
+        .manual-badge {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border-color: rgba(68, 214, 44, 0.55);
+            font-weight: 700;
+        }
+
+        .manual-back-btn {
+            background-color: var(--surface-soft);
+            border-color: var(--border-subtle);
+            color: var(--text-ink);
+        }
+
+        .manual-back-btn:hover {
+            border-color: var(--razer-green);
+            color: var(--razer-green-dark);
+        }
+
+        .manual-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 36px -20px rgba(17, 22, 18, 0.14);
+        }
+
+        .manual-step {
+            background-color: var(--surface-soft);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .manual-accent-title {
+            border-left: 4px solid var(--razer-green);
+            padding-left: 0.85rem;
+        }
+
+        .manual-tag {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border: 1px solid rgba(68, 214, 44, 0.45);
+        }
+
+        .manual-copy {
+            color: var(--text-muted);
+        }
+
+        .step-num {
+            background-color: var(--razer-green-soft);
+            color: var(--razer-green-dark);
+            border: 1px solid rgba(68, 214, 44, 0.5);
+        }
+    </style>
+</head>
+<body class="manual-body antialiased">
+    <header class="manual-header border-b px-6 md:px-10 h-20 flex items-center justify-between sticky top-0 z-50 backdrop-blur">
+        <a href="/" class="text-xl font-bold text-[#111612] tracking-tight">
+            SecureStock <span class="manual-badge text-xs px-2 py-0.5 rounded border">IT</span>
+        </a>
+        <div class="flex items-center space-x-3">
+            <a href="/servicio/recepcion" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold rounded-xl border border-[#E2E6DF] bg-white text-[#5A635C] hover:text-[#258A16] hover:border-[#44D62C] transition">
+                Ir a Recepción
+            </a>
+            <a href="/" class="manual-back-btn px-4 py-2 font-medium text-xs rounded-xl border transition flex items-center space-x-2 shadow-sm">
+                <span>&larr; Volver al Inicio</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
+        <div>
+            <span class="manual-tag text-xs font-mono uppercase px-3 py-1 rounded-full font-semibold">
+                Procedimientos Estándar &bull; Operación en Taller
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-[#111612] mt-4 tracking-tight">
+                Manual Operativo de Recepción, Diagnóstico e Inventario
+            </h1>
+            <p class="manual-copy mt-3 text-sm md:text-base max-w-3xl leading-relaxed">
+                Guía práctica obligatoria para técnicos, personal de recepción y encargados de almacén en los 7 módulos operativos de SecureStock IT.
+            </p>
+        </div>
+
+        <!-- Flujo Operativo Paso a Paso -->
+        <section class="manual-card rounded-2xl p-7 md:p-8">
+            <h2 class="manual-accent-title text-lg font-bold text-[#111612] mb-6">
+                01. Flujo Estándar de Atención y Control de Hardware
+            </h2>
+
+            <div class="space-y-4">
+                <div class="manual-step rounded-xl p-5 flex items-start space-x-4">
+                    <span class="step-num font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">PASO 01</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-[#111612]">Admisión y Registro de Evidencia Inicial</h3>
+                        <p class="manual-copy text-xs mt-1 leading-relaxed">
+                            Todo equipo que ingresa a recepción debe registrarse con datos del cliente, número de serie, falla reportada, registro fotográfico del estado físico y reporte de hardware (tipo AIDA64) para evitar reclamos posteriores por omisiones de inventario.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="manual-step rounded-xl p-5 flex items-start space-x-4">
+                    <span class="step-num font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">PASO 02</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-[#111612]">Pruebas en Entorno Aislado (Linux Live Tails)</h3>
+                        <p class="manual-copy text-xs mt-1 leading-relaxed">
+                            Las pruebas de estabilidad y diagnóstico se ejecutan arrancando desde USB aislado en entorno Linux Live Tails, manteniendo el almacenamiento del cliente en modo de solo lectura y sin acceder a carpetas personales.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="manual-step rounded-xl p-5 flex items-start space-x-4">
+                    <span class="step-num font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">PASO 03</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-[#111612]">Movimiento de Repuestos con Código QR</h3>
+                        <p class="manual-copy text-xs mt-1 leading-relaxed">
+                            Cada componente retirado o ingresado en almacén (GPUs, CPUs, RAM, SSD NVMe, fuentes, motherboards) exige validación por código QR vinculada a la base de datos. Cualquier salida sin respaldo dispara alerta inmediata a gerencia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="manual-step rounded-xl p-5 flex items-start space-x-4">
+                    <span class="step-num font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">PASO 04</span>
+                    <div>
+                        <h3 class="text-sm font-bold text-[#111612]">Cotización, Garantía y Entrega Formal</h3>
+                        <p class="manual-copy text-xs mt-1 leading-relaxed">
+                            Las cotizaciones aplican márgenes autorizados desde el sistema, mientras que las garantías y anulaciones quedan sujetas a validación controlada para impedir alteraciones de fechas o precios.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Políticas Operativas Diarias -->
+        <section class="manual-card rounded-2xl p-7 md:p-8">
+            <h2 class="manual-accent-title text-lg font-bold text-[#111612] mb-6">
+                02. Reglas Operativas del Equipo Técnico y Administrativo
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                <div class="manual-step rounded-xl p-5">
+                    <h3 class="font-bold text-sm text-[#111612] mb-2">Credenciales y Acceso a Terminales</h3>
+                    <ul class="manual-copy space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Prohibido prestar cuentas, dejar sesiones abiertas o ceder llaves de seguridad/PINes personales.</li>
+                        <li>Tras 5 intentos fallidos en 10 minutos se activa espera progresiva de 15 minutos con aviso a gerencia.</li>
+                    </ul>
+                </div>
+
+                <div class="manual-step rounded-xl p-5">
+                    <h3 class="font-bold text-sm text-[#111612] mb-2">Periféricos USB y Software</h3>
+                    <ul class="manual-copy space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Todo pendrive o disco externo debe analizarse en terminal aislada antes de conectarse a la red.</li>
+                        <li>Prohibida la instalación de ejecutables o programas no autorizados en equipos del taller.</li>
+                    </ul>
+                </div>
+
+                <div class="manual-step rounded-xl p-5">
+                    <h3 class="font-bold text-sm text-[#111612] mb-2">Baja de Personal (Offboarding)</h3>
+                    <ul class="manual-copy space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Al marcar un colaborador como inactivo (<code>Estado = 0</code>), se revocan en menos de 30 minutos sus accesos a base de datos, VPN y portal.</li>
+                    </ul>
+                </div>
+
+                <div class="manual-step rounded-xl p-5">
+                    <h3 class="font-bold text-sm text-[#111612] mb-2">Mejora Continua (Ciclo PHVA)</h3>
+                    <ul class="manual-copy space-y-2 leading-relaxed list-disc pl-4">
+                        <li>Conciliación física vs. inventario, pruebas de restauración de respaldos y revisión mensual de permisos RBAC.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

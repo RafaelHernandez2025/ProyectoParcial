@@ -254,6 +254,30 @@ def servicio_diagnostico():
 def servicio_inventario():
   return render_template("servicio_inventario.html")
 
+@app.route("/documentacion")
+def documentacion():
+  return render_template("documentacion.html")
+
+
+@app.route("/manual-operativo")
+def manual_operativo():
+  return render_template("manual_operativo.html")
+
+
+@app.route("/privacidad")
+def privacidad():
+  return render_template("privacidad.html")
+
+
+@app.route("/empresas-it")
+def empresas_it():
+  return render_template("empresas_it.html")
+
+
+@app.route("/soporte-avanzado")
+def soporte_avanzado():
+  return render_template("soporte_avanzado.html")
+
 
 # --- ENDPOINTS API ---
 @app.route("/api/inventario")
